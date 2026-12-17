@@ -261,3 +261,13 @@ Back up the existing project folder and especially `data/`, `uploads/`, and `.en
 - Kept deletion confirmation, attachment cleanup, vote cleanup, and audit logging.
 - The agenda preview always shows the Delete control when an agenda is selected; unauthorized roles see it disabled with an explanation.
 - Bumped the service-worker cache and enabled immediate activation/update checks to prevent older interface files from remaining cached.
+
+
+## Phase 5 — Philippine Legal Research Library and AI Legal Research (v0.9)
+The Legal Research page provides full-text search over legal documents that an authorized user has indexed by uploading a text-readable PDF, DOCX, or TXT file, or pasting verified text. Metadata includes category, official title, citation, year/date, source name/URL, a manually entered status assessment, and amendment/repeal notes. Users can search by title, law number, section text, keywords, category, and subject. Developer/System Admin can delete entries; Developer, System Admin, and Secretary can add entries.
+
+The page links to the Supreme Court E-Library, Lawphil, Official Gazette, the 1987 Constitution, and RA 7160. These links are research entry points, not a preloaded or automatically synchronized copy of every Philippine law. The local searchable corpus starts empty and must be populated with verified source documents. Scanned PDFs require OCR before upload.
+
+The AI Legal Assistant retrieves matching indexed documents and sends excerpts to the configured server-side OpenAI API for a source-grounded response. It returns the retrieved sources and a legal-research disclaimer. It refuses to claim that a statute is current merely because it exists in the library. AI legal research requires `OPENAI_API_KEY`, internet access, and an enabled `OPENAI_MODEL`. AI responses are not legal advice and must be checked against official current publications and reviewed by the municipal legal officer/authorized counsel.
+
+**Important limitations:** This release does not crawl or automatically download the entire Lawphil, Supreme Court E-Library, or Official Gazette corpus; does not automatically detect amendments/repeals; does not certify the current validity of laws; and does not provide legal opinions. Amendment/status fields are user-entered and must be verified. Do not upload copyrighted, confidential, privileged, or personal material unless the municipality has authority and has completed privacy/security review. Back up `data/` and `uploads/` before upgrading. Preserve `.env`, `data/`, and `uploads/` when replacing application files.
