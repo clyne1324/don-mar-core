@@ -1,0 +1,5 @@
+const C='don-mar-core-shell-v3';
+const LOGO='https://upload.wikimedia.org/wikipedia/commons/e/ed/Don_Marcelino_Seal.png';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(['/','/manifest.webmanifest']);try{const r=await fetch(new Request(LOGO,{mode:'no-cors'}));await c.put(LOGO,r)}catch(_){}})())});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('sb-portal-')||(k.startsWith('don-mar-core-')&&k!==C)).map(k=>caches.delete(k)))} )()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET')return;if(u.href===LOGO){e.respondWith(caches.match(LOGO).then(r=>r||fetch(e.request)));return}if(u.origin!==self.location.origin||u.pathname.startsWith('/api/'))return;e.respondWith(fetch(e.request).then(r=>{caches.open(C).then(c=>c.put(e.request,r.clone()));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('/'))))});
