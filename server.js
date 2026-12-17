@@ -1,8 +1,12 @@
 
 require("dotenv").config();
 const express=require("express"),session=require("express-session"),SQLiteStore=require("connect-sqlite3")(session);
+
 const DB=require("better-sqlite3"),bcrypt=require("bcryptjs"),helmet=require("helmet"),rateLimit=require("express-rate-limit"),multer=require("multer"),fs=require("fs"),path=require("path"),crypto=require("crypto");
+
 const app=express(),port=process.env.PORT||3000,dir=__dirname,up=path.join(dir,"uploads");
+app.set("trust proxy", 1);
+
 fs.mkdirSync(up,{recursive:true});const meetingUp=path.join(up,'meeting-recordings');fs.mkdirSync(meetingUp,{recursive:true});const db=new DB(path.join(dir,"data/sb.sqlite"));db.pragma("journal_mode=WAL");
 db.exec(`
 CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,username TEXT UNIQUE,display_name TEXT,password_hash TEXT,role TEXT,active INTEGER DEFAULT 1);
